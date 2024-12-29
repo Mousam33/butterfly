@@ -1,5 +1,6 @@
 package com.mousam.butterfly.Models;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
@@ -19,6 +20,11 @@ class School {
     @JacksonXmlProperty(localName = "degree")
     private String degree;
 
-    @JacksonXmlProperty(localName = "graduation-period")
-    private GraduationPeriod graduationPeriod;
+    @JacksonXmlProperty(localName = "start-date")
+    @JsonProperty("start-date")
+    private String startDate;
+
+    @JacksonXmlProperty(localName = "end-date")
+    @JsonProperty("end-date")
+    private String endDate;
 }

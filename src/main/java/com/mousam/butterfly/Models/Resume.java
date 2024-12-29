@@ -1,5 +1,6 @@
 package com.mousam.butterfly.Models;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
@@ -13,6 +14,7 @@ import lombok.Setter;
 @JacksonXmlRootElement(localName = "resume")
 public class Resume {
     @JacksonXmlProperty(localName = "personal-info")
+    @JsonProperty("personal-info")
     private PersonalInfo personalInfo;
 
     @JacksonXmlProperty(localName = "summary")

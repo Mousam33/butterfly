@@ -1,28 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Resume Builder</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 800px;
-            margin: 0 auto;
+            margin: 0;
             padding: 20px;
+            display: flex;
+            gap: 20px;
+            min-height: 100vh;
         }
+
+        .form-container {
+            flex: 1;
+            max-width: 50%;
+            overflow-y: auto;
+        }
+
+        .preview-container {
+            flex: 1;
+            position: sticky;
+            top: 20px;
+            height: calc(100vh - 40px);
+        }
+
+        #preview-frame {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
         .section {
             margin: 20px 0;
             padding: 15px;
             border: 1px solid #ddd;
             border-radius: 5px;
+            box-sizing: border-box;
+            width: 100%;
         }
+
         .array-item {
             margin: 10px 0;
             padding: 10px;
             border-left: 2px solid #007bff;
             background: #f8f9fa;
+            box-sizing: border-box;
+            width: 100%;
         }
+
         .btn {
             background: #007bff;
             color: white;
@@ -32,35 +65,48 @@
             cursor: pointer;
             margin: 2px;
         }
+
         .btn:hover {
             background: #0056b3;
         }
+
         .remove-btn {
             background: #dc3545;
         }
+
         .remove-btn:hover {
             background: #c82333;
         }
+
         .form-group {
             margin: 10px 0;
+            width: 100%;
+            box-sizing: border-box;
         }
+
         label {
             display: block;
             margin-bottom: 5px;
         }
-        input, textarea {
-            width: 100%;
+
+        input,
+        textarea {
+            width: calc(100% - 16px);
+            /* Subtracting padding */
             padding: 8px;
             margin-bottom: 10px;
             border: 1px solid #ddd;
             border-radius: 4px;
+            box-sizing: border-box;
         }
+
         .section-order {
             padding: 10px;
             background: #f8f9fa;
             border-radius: 5px;
             margin-bottom: 20px;
         }
+
         .section-order-item {
             display: inline-block;
             padding: 5px 10px;
@@ -70,106 +116,209 @@
             border-radius: 3px;
             cursor: move;
         }
+
+        .sections-container {
+            overflow-y: scroll;
+            display: flex;
+            flex-direction: column;
+        }
     </style>
 </head>
+
 <body>
-    <h1>Resume Builder</h1>
-    
-    <div class="section-order" id="sectionOrder">
-        <h3>Section Order (Drag to reorder)</h3>
-        <div id="orderContainer">
-            <div class="section-order-item" draggable="true" data-section="personal-info">Personal Info</div>
-            <div class="section-order-item" draggable="true" data-section="summary">Summary</div>
-            <div class="section-order-item" draggable="true" data-section="work-experience">Work Experience</div>
-            <div class="section-order-item" draggable="true" data-section="education">Education</div>
-            <div class="section-order-item" draggable="true" data-section="skills">Skills</div>
-            <div class="section-order-item" draggable="true" data-section="projects">Projects</div>
+    <div class="form-container">
+        <h1>Resume Builder</h1>
+
+        <div class="section-order" id="sectionOrder">
+            <h3>Section Order (Drag to reorder)</h3>
+            <div id="order-container">
+                <div class="section-order-item" draggable="true" data-section="personal-info">Personal Info</div>
+                <div class="section-order-item" draggable="true" data-section="summary">Summary</div>
+                <div class="section-order-item" draggable="true" data-section="work-experience">Work Experience</div>
+                <div class="section-order-item" draggable="true" data-section="education">Education</div>
+                <div class="section-order-item" draggable="true" data-section="skills">Skills</div>
+                <div class="section-order-item" draggable="true" data-section="projects">Projects</div>
+            </div>
         </div>
+
+        <form id="resumeForm">
+            <div id="sections-container" class="sections-container">
+                <!-- Sections will be reordered here -->
+            </div>
+            <div class="section">
+                <button type="submit" class="btn" style="margin-top: 20px;">Submit Resume</button>
+            </div>
+        </form>
     </div>
 
-    <form id="resumeForm">
-        <div class="section">
-            <h2>Personal Information</h2>
-            <div class="form-group">
-                <label>Full Name:</label>
-                <input type="text" name="personalInfo.fullName" required>
-            </div>
-            <div class="form-group">
-                <label>Phone:</label>
-                <input type="tel" name="personalInfo.contact.phone">
-            </div>
-            <div class="form-group">
-                <label>Email:</label>
-                <input type="email" name="personalInfo.contact.email">
-            </div>
-            <div class="form-group">
-                <label>LinkedIn:</label>
-                <input type="text" name="personalInfo.contact.linkedin">
-            </div>
-            <div class="form-group">
-                <label>GitHub:</label>
-                <input type="text" name="personalInfo.contact.github">
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>Summary</h2>
-            <div class="form-group">
-                <label>Professional Summary:</label>
-                <textarea name="summary" rows="4"></textarea>
-            </div>
-        </div>
-
-        <div class="section">
-            <h2>Education</h2>
-            <div id="education-container"></div>
-            <button type="button" class="btn" onclick="addEducation()">+ Add Education</button>
-        </div>
-
-        <div class="section">
-            <h2>Work Experience</h2>
-            <div id="work-container"></div>
-            <button type="button" class="btn" onclick="addWorkExperience()">+ Add Work Experience</button>
-        </div>
-
-        <div class="section">
-            <h2>Projects</h2>
-            <div id="projects-container"></div>
-            <button type="button" class="btn" onclick="addProject()">+ Add Project</button>
-        </div>
-
-        <div class="section">
-            <h2>Skills</h2>
-            <div id="skills-container"></div>
-            <button type="button" class="btn" onclick="addSkillCategory()">+ Add Skill Category</button>
-        </div>
-
-        <button type="submit" class="btn" style="margin-top: 20px;">Submit Resume</button>
-    </form>
+    <div class="preview-container">
+        <iframe id="preview-frame" title="Resume Preview"></iframe>
+    </div>
 
     <script>
-        // Drag and Drop functionality for section order
-        const orderContainer = document.getElementById('orderContainer');
+        // Initialize sections in the correct container
+        const sectionsData = {
+            'personal-info': {
+                title: 'Personal Information',
+                content: `
+                    <div class="form-group">
+                        <label>Full Name:</label>
+                        <input type="text" name="personal-info.full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone:</label>
+                        <input type="tel" name="personal-info.contact.phone">
+                    </div>
+                    <div class="form-group">
+                        <label>Email:</label>
+                        <input type="email" name="personal-info.contact.email">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn:</label>
+                        <input type="text" name="personal-info.contact.linkedin">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub:</label>
+                        <input type="text" name="personal-info.contact.github">
+                    </div>
+                `
+            },
+            'summary': {
+                title: 'Summary',
+                content: `
+                    <div id="summary-container" class="form-group">
+                        <label>Professional Summary:</label>
+                        <textarea name="summary" rows="4"></textarea>
+                    </div>
+                `
+            },
+            'education': {
+                title: 'Education',
+                content: `
+                    <div id="education-container"></div>
+                    <button type="button" class="btn" onclick="addEducation()">+ Add Education</button>
+                `
+            },
+            'work-experience': {
+                title: 'Work Experience',
+                content: `
+                    <div id="work-container"></div>
+                    <button type="button" class="btn" onclick="addWorkExperience()">+ Add Work Experience</button>
+                `
+            },
+            'projects': {
+                title: 'Projects',
+                content: `
+                    <div id="projects-container"></div>
+                    <button type="button" class="btn" onclick="addProject()">+ Add Project</button>
+                `
+            },
+            'skills': {
+                title: 'Skills',
+                content: `
+                    <div id="skills-container"></div>
+                    <button type="button" class="btn" onclick="addSkillCategory()">+ Add Skill Category</button>
+                `
+            }
+        };
+
+        const generateUUID = () => {
+            let
+                d = new Date().getTime(),
+                d2 = ((typeof performance !== 'undefined') && performance.now && (performance.now() * 1000)) || 0;
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+                let r = Math.random() * 16;
+                if (d > 0) {
+                    r = (d + r) % 16 | 0;
+                    d = Math.floor(d / 16);
+                } else {
+                    r = (d2 + r) % 16 | 0;
+                    d2 = Math.floor(d2 / 16);
+                }
+                return (c == 'x' ? r : (r & 0x7 | 0x8)).toString(16);
+            });
+        };
+
+        function createSection(id) {
+            const section = document.createElement('div');
+            section.className = 'section';
+            section.id = id;
+            section.innerHTML = `
+                <h2>${sectionsData[id].title}</h2>
+                ${sectionsData[id].content}
+            `;
+            return section;
+        }
+
+        function updateSections() {
+            const sectionsContainer = document.getElementById('sections-container');
+
+            // Save all form values
+            const formValues = {};
+            const inputs = sectionsContainer.querySelectorAll('input, textarea');
+            inputs.forEach(input => {
+                formValues[input.name] = input.value;
+            });
+
+            // Save array containers' content
+            const arrayContainers = {
+                'summary-container': document.getElementById('summary-container')?.outerHTML,
+                'education-container': document.getElementById('education-container')?.outerHTML,
+                'work-container': document.getElementById('work-container')?.outerHTML,
+                'projects-container': document.getElementById('projects-container')?.outerHTML,
+                'skills-container': document.getElementById('skills-container')?.outerHTML
+            };
+
+            // Rebuild sections
+            sectionsContainer.innerHTML = '';
+            const orderElements = document.querySelectorAll('.section-order-item');
+            orderElements.forEach(el => {
+                const sectionId = el.dataset.section;
+                const section = createSection(sectionId);
+                sectionsContainer.appendChild(section);
+            });
+
+            // Restore array containers' content
+            Object.entries(arrayContainers).forEach(([id, html]) => {
+                if (html && document.getElementById(id)) {
+                    document.getElementById(id).innerHTML = html;
+                }
+            });
+
+            // Restore all form values
+            const newInputs = sectionsContainer.querySelectorAll('input, textarea');
+            newInputs.forEach(input => {
+                if (formValues[input.name]) {
+                    input.value = formValues[input.name];
+                }
+            });
+        }
+
+        // Initialize sections
+        updateSections();
+
+        // Drag and Drop functionality
+        const orderContainer = document.getElementById('order-container');
         let draggedItem = null;
 
-        document.addEventListener('dragstart', function(e) {
+        document.addEventListener('dragstart', function (e) {
             if (e.target.className === 'section-order-item') {
                 draggedItem = e.target;
                 e.target.style.opacity = '0.5';
             }
         });
 
-        document.addEventListener('dragend', function(e) {
+        document.addEventListener('dragend', function (e) {
             if (e.target.className === 'section-order-item') {
                 e.target.style.opacity = '1';
             }
         });
 
-        document.addEventListener('dragover', function(e) {
+        document.addEventListener('dragover', function (e) {
             e.preventDefault();
         });
 
-        orderContainer.addEventListener('drop', function(e) {
+        orderContainer.addEventListener('drop', function (e) {
             e.preventDefault();
             if (e.target.className === 'section-order-item') {
                 const allItems = [...orderContainer.getElementsByClassName('section-order-item')];
@@ -181,13 +330,14 @@
                 } else {
                     e.target.parentNode.insertBefore(draggedItem, e.target);
                 }
+                updateSections();
             }
         });
 
         function createInput(type, name, placeholder = "", required = false) {
             const input = document.createElement('input');
             input.type = type;
-            input.name = name;
+            input.name = `${name}#${generateUUID()}`;
             input.placeholder = placeholder;
             input.required = required;
             return input;
@@ -206,14 +356,14 @@
             const container = document.getElementById('education-container');
             const educationDiv = document.createElement('div');
             educationDiv.className = 'array-item';
-            
+
             const index = container.children.length;
             const fields = [
-                { label: 'University', name: `education.schools[${index}].university` },
-                { label: 'Location', name: `education.schools[${index}].location` },
-                { label: 'Degree', name: `education.schools[${index}].degree` },
-                { label: 'Start Date', name: `education.schools[${index}].graduationPeriod.startDate` },
-                { label: 'End Date', name: `education.schools[${index}].graduationPeriod.endDate` }
+                { label: 'University', name: `education.schools[${index}].university#${generateUUID()}` },
+                { label: 'Location', name: `education.schools[${index}].location#${generateUUID()}` },
+                { label: 'Degree', name: `education.schools[${index}].degree#${generateUUID()}` },
+                { label: 'Start Date', name: `education.schools[${index}].start-date#${generateUUID()}` },
+                { label: 'End Date', name: `education.schools[${index}].end-date#${generateUUID()}` }
             ];
 
             fields.forEach(field => {
@@ -235,14 +385,14 @@
             const container = document.getElementById('work-container');
             const workDiv = document.createElement('div');
             workDiv.className = 'array-item';
-            
+
             const index = container.children.length;
             const fields = [
-                { label: 'Company', name: `workExperiences.jobs[${index}].company` },
-                { label: 'Position', name: `workExperiences.jobs[${index}].position` },
-                { label: 'Location', name: `workExperiences.jobs[${index}].location` },
-                { label: 'Start Date', name: `workExperiences.jobs[${index}].startDate` },
-                { label: 'End Date', name: `workExperiences.jobs[${index}].endDate` }
+                { label: 'Company', name: `workExperiences.jobs[${index}].company#${generateUUID()}` },
+                { label: 'Position', name: `workExperiences.jobs[${index}].position#${generateUUID()}` },
+                { label: 'Location', name: `workExperiences.jobs[${index}].location#${generateUUID()}` },
+                { label: 'Start Date', name: `workExperiences.jobs[${index}].start-date#${generateUUID()}` },
+                { label: 'End Date', name: `workExperiences.jobs[${index}].end-date#${generateUUID()}` }
             ];
 
             fields.forEach(field => {
@@ -263,21 +413,33 @@
             respContainer.appendChild(respLabel);
 
             const respArrayContainer = document.createElement('div');
+            const respContainerID = `resp-container-${index}-${generateUUID()}`;
             respArrayContainer.className = 'responsibilities-container';
-            
+            respArrayContainer.id = respContainerID;
+
             const addRespBtn = document.createElement('button');
             addRespBtn.type = 'button';
             addRespBtn.className = 'btn';
             addRespBtn.textContent = '+ Add Responsibility';
-            addRespBtn.onclick = () => {
-                const respDiv = document.createElement('div');
-                respDiv.className = 'form-group';
-                const respInput = createInput('text', `workExperiences.jobs[${index}].responsibilities[]`);
-                respDiv.appendChild(respInput);
-                const removeRespBtn = createRemoveButton(respDiv);
-                respDiv.appendChild(removeRespBtn);
-                respArrayContainer.appendChild(respDiv);
-            };
+
+            const onClickFn = `(function() {
+                            const respDiv = document.createElement('div');
+                            const uuid = generateUUID();
+                            respDiv.className = 'form-group';
+                            const respInput = document.createElement('input');
+                            respInput.type = 'text';
+                            respInput.name = 'workExperiences.jobs[${index}].responsibilities[]#'+uuid;
+                            respDiv.appendChild(respInput);
+                            const removeBtn = document.createElement('button');
+                            removeBtn.type = 'button';
+                            removeBtn.className = 'btn remove-btn';
+                            removeBtn.textContent = 'Remove';
+                            removeBtn.onclick = function() { respDiv.remove(); };
+                            respDiv.appendChild(removeBtn);
+                            document.getElementById('${respContainerID}').appendChild(respDiv);
+                        })()`;
+
+            addRespBtn.setAttribute('onclick', onClickFn);
 
             respContainer.appendChild(respArrayContainer);
             respContainer.appendChild(addRespBtn);
@@ -290,13 +452,13 @@
             const container = document.getElementById('projects-container');
             const projectDiv = document.createElement('div');
             projectDiv.className = 'array-item';
-            
+
             const index = container.children.length;
             const fields = [
-                { label: 'Project Name', name: `projects.projects[${index}].name` },
-                { label: 'Technologies', name: `projects.projects[${index}].technologies` },
-                { label: 'Start Date', name: `projects.projects[${index}].startDate` },
-                { label: 'End Date', name: `projects.projects[${index}].endDate` }
+                { label: 'Project Name', name: `projects.projects[${index}].name#${generateUUID()}` },
+                { label: 'Technologies', name: `projects.projects[${index}].technologies#${generateUUID()}` },
+                { label: 'Start Date', name: `projects.projects[${index}].start-date#${generateUUID()}` },
+                { label: 'End Date', name: `projects.projects[${index}].end-date#${generateUUID()}` }
             ];
 
             fields.forEach(field => {
@@ -318,7 +480,7 @@
 
             const respArrayContainer = document.createElement('div');
             respArrayContainer.className = 'responsibilities-container';
-            
+
             const addRespBtn = document.createElement('button');
             addRespBtn.type = 'button';
             addRespBtn.className = 'btn';
@@ -326,7 +488,7 @@
             addRespBtn.onclick = () => {
                 const respDiv = document.createElement('div');
                 respDiv.className = 'form-group';
-                const respInput = createInput('text', `projects.projects[${index}].responsibilities[]`);
+                const respInput = createInput('text', `projects.projects[${index}].responsibilities[]#${generateUUID()}`);
                 respDiv.appendChild(respInput);
                 const removeRespBtn = createRemoveButton(respDiv);
                 respDiv.appendChild(removeRespBtn);
@@ -344,21 +506,21 @@
             const container = document.getElementById('skills-container');
             const skillDiv = document.createElement('div');
             skillDiv.className = 'array-item';
-            
+
             const index = container.children.length;
-            
+
             const nameGroup = document.createElement('div');
             nameGroup.className = 'form-group';
             const nameLabel = document.createElement('label');
             nameLabel.textContent = 'Category Name';
-            const nameInput = createInput('text', `skills.skillCategories[${index}].name`, '', true);
+            const nameInput = createInput('text', `skills.skillCategories[${index}].name#${generateUUID()}`, '', true);
             nameGroup.appendChild(nameLabel);
             nameGroup.appendChild(nameInput);
             skillDiv.appendChild(nameGroup);
 
             const skillsContainer = document.createElement('div');
             skillsContainer.className = 'skills-list';
-            
+
             const addSkillBtn = document.createElement('button');
             addSkillBtn.type = 'button';
             addSkillBtn.className = 'btn';
@@ -366,7 +528,7 @@
             addSkillBtn.onclick = () => {
                 const skillInputDiv = document.createElement('div');
                 skillInputDiv.className = 'form-group';
-                const skillInput = createInput('text', `skills.skillCategories[${index}].skills[]`);
+                const skillInput = createInput('text', `skills.skillCategories[${index}].skills[]#${generateUUID()}`);
                 skillInputDiv.appendChild(skillInput);
                 const removeSkillBtn = createRemoveButton(skillInputDiv);
                 skillInputDiv.appendChild(removeSkillBtn);
@@ -379,12 +541,13 @@
             container.appendChild(skillDiv);
         }
 
-        document.getElementById('resumeForm').addEventListener('submit', function(e) {
+        document.getElementById('resumeForm').addEventListener('submit', function (e) {
             e.preventDefault();
             const formData = new FormData(this);
             const data = {};
-            
+
             for (let [key, value] of formData.entries()) {
+                key = key.split('#')[0]
                 if (key.includes('[]')) {
                     key = key.replace('[]', '');
                     const parts = key.split('.');
@@ -429,7 +592,7 @@
             const orderElements = document.querySelectorAll('.section-order-item');
             const orderArray = Array.from(orderElements).map(el => el.dataset.section);
             data.order = orderArray.join(',') + ',';
-            
+
             console.log(JSON.stringify(data, null, 2));
 
             fetch('http://localhost:8080/api/pdf/getResume', {
@@ -439,15 +602,16 @@
                 },
                 body: JSON.stringify(data)
             })
-            .then(response => response.blob())
-            .then(blob => {
-                const url = window.URL.createObjectURL(blob);
-                window.open(url, '_blank');
-            })
-            .catch(error => console.error('Error:', error));
+                .then(response => response.blob())
+                .then(blob => {
+                    const url = window.URL.createObjectURL(blob);
+                    document.getElementById('preview-frame').src = url;
+                })
+                .catch(error => console.error('Error:', error));
 
             console.log('Form submitted!');
         });
     </script>
 </body>
+
 </html>
