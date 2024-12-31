@@ -22,6 +22,21 @@
             flex: 1;
             max-width: 50%;
             overflow-y: auto;
+            padding-bottom: 80px;
+        }
+
+        .submit-container {
+            position: fixed;
+            bottom: 0;
+            left: 20px;
+            align-self: center;
+            width: 100vw;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
         }
 
         .preview-container {
@@ -145,7 +160,7 @@
             <div id="sections-container" class="sections-container">
                 <!-- Sections will be reordered here -->
             </div>
-            <div class="section">
+            <div class="submit-container">
                 <button type="submit" class="btn" style="margin-top: 20px;">Submit Resume</button>
             </div>
         </form>
@@ -386,7 +401,7 @@
             const workDiv = document.createElement('div');
             workDiv.className = 'array-item';
 
-            const index = container.children.length;
+            const index = container.children.length - 1;
             const fields = [
                 { label: 'Company', name: `workExperiences.jobs[${index}].company#${generateUUID()}` },
                 { label: 'Position', name: `workExperiences.jobs[${index}].position#${generateUUID()}` },
