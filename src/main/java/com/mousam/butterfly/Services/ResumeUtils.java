@@ -28,7 +28,7 @@ public class ResumeUtils {
 
         public String convertAndSaveResume(Resume resume) {
         try {
-            UUID uuid = UUID.randomUUID();
+            UUID uuid = UUID.fromString("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"); //.randomUUID();
             Path directoryPath = Paths.get(storageDirectory);
             Files.createDirectories(directoryPath);
             String xmlContent = xmlMapper.writeValueAsString(resume);

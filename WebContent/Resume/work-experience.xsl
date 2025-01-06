@@ -15,22 +15,26 @@
                     <fo:inline-container width="70%">
                         <xsl:if test="position and company">
                             <fo:block font-family="Times New Roman" font-weight="bold">
-                                <xsl:value-of select="position" /> at <xsl:value-of select="company" />
+                                <xsl:value-of select="company" />
+                            </fo:block>
+                            <fo:block font-family="Times New Roman" font-weight="italic">
+                                <xsl:value-of select="position" />
                             </fo:block>
                         </xsl:if>
                     </fo:inline-container>
 
-                    <xsl:if test="start-date or end-date">
+                    <xsl:if test="start-date or end-date or location">
                         <fo:inline-container width="30%" text-align="right">
-                            <xsl:if test="start-date or end-date">
+                            <xsl:if test="location">
                                 <fo:block font-family="Times New Roman" font-style="italic">
                                     <xsl:value-of select="location" />
                                 </fo:block>
                             </xsl:if>
-                            <fo:block font-family="Times New Roman" font-style="italic">
-                                <xsl:value-of select="start-date" /> - <xsl:value-of
-                                    select="end-date" />
-                            </fo:block>
+                            <xsl:if test="start-date or end-date">
+                                <fo:block font-family="Times New Roman" font-style="italic">
+                                    <xsl:value-of select="start-date" /> - <xsl:value-of select="end-date" />
+                                </fo:block>
+                            </xsl:if>
                         </fo:inline-container>
                     </xsl:if>
                 </fo:block>

@@ -358,12 +358,15 @@
             return input;
         }
 
-        function createRemoveButton(container) {
+        function createRemoveButton(containerID) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'btn remove-btn';
             btn.textContent = 'Remove';
-            btn.onclick = () => container.remove();
+            const onClickFn = `(function(){
+            document.getElementById('${containerID}').remove();
+            })()`
+            btn.setAttribute('onclick', onClickFn);
             return btn;
         }
 
@@ -371,6 +374,7 @@
             const container = document.getElementById('education-container');
             const educationDiv = document.createElement('div');
             educationDiv.className = 'array-item';
+            educationDiv.id = generateUUID();
 
             const index = container.children.length;
             const fields = [
@@ -392,7 +396,7 @@
                 educationDiv.appendChild(group);
             });
 
-            educationDiv.appendChild(createRemoveButton(educationDiv));
+            educationDiv.appendChild(createRemoveButton(educationDiv.id));
             container.appendChild(educationDiv);
         }
 
@@ -400,6 +404,7 @@
             const container = document.getElementById('work-container');
             const workDiv = document.createElement('div');
             workDiv.className = 'array-item';
+            workDiv.id = generateUUID();
 
             const index = container.children.length - 1;
             const fields = [
@@ -439,18 +444,14 @@
 
             const onClickFn = `(function() {
                             const respDiv = document.createElement('div');
+                            respDiv.id = generateUUID();
                             const uuid = generateUUID();
                             respDiv.className = 'form-group';
                             const respInput = document.createElement('input');
                             respInput.type = 'text';
                             respInput.name = 'workExperiences.jobs[${index}].responsibilities[]#'+uuid;
                             respDiv.appendChild(respInput);
-                            const removeBtn = document.createElement('button');
-                            removeBtn.type = 'button';
-                            removeBtn.className = 'btn remove-btn';
-                            removeBtn.textContent = 'Remove';
-                            removeBtn.onclick = function() { respDiv.remove(); };
-                            respDiv.appendChild(removeBtn);
+                            respDiv.appendChild(createRemoveButton(respDiv.id));
                             document.getElementById('${respContainerID}').appendChild(respDiv);
                         })()`;
 
@@ -459,7 +460,7 @@
             respContainer.appendChild(respArrayContainer);
             respContainer.appendChild(addRespBtn);
             workDiv.appendChild(respContainer);
-            workDiv.appendChild(createRemoveButton(workDiv));
+            workDiv.appendChild(createRemoveButton(workDiv.id));
             container.appendChild(workDiv);
         }
 
@@ -467,6 +468,7 @@
             const container = document.getElementById('projects-container');
             const projectDiv = document.createElement('div');
             projectDiv.className = 'array-item';
+            projectDiv.id = generateUUID();
 
             const index = container.children.length;
             const fields = [
@@ -503,9 +505,10 @@
             addRespBtn.onclick = () => {
                 const respDiv = document.createElement('div');
                 respDiv.className = 'form-group';
+                respDiv.id = generateUUID();
                 const respInput = createInput('text', `projects.projects[${index}].responsibilities[]#${generateUUID()}`);
                 respDiv.appendChild(respInput);
-                const removeRespBtn = createRemoveButton(respDiv);
+                const removeRespBtn = createRemoveButton(respDiv.id);
                 respDiv.appendChild(removeRespBtn);
                 respArrayContainer.appendChild(respDiv);
             };
@@ -513,7 +516,7 @@
             respContainer.appendChild(respArrayContainer);
             respContainer.appendChild(addRespBtn);
             projectDiv.appendChild(respContainer);
-            projectDiv.appendChild(createRemoveButton(projectDiv));
+            projectDiv.appendChild(createRemoveButton(projectDiv.id));
             container.appendChild(projectDiv);
         }
 
@@ -521,6 +524,7 @@
             const container = document.getElementById('skills-container');
             const skillDiv = document.createElement('div');
             skillDiv.className = 'array-item';
+            skillDiv.id = generateUUID();
 
             const index = container.children.length;
 
@@ -543,16 +547,17 @@
             addSkillBtn.onclick = () => {
                 const skillInputDiv = document.createElement('div');
                 skillInputDiv.className = 'form-group';
+                skillInputDiv.id = generateUUID();
                 const skillInput = createInput('text', `skills.skillCategories[${index}].skills[]#${generateUUID()}`);
                 skillInputDiv.appendChild(skillInput);
-                const removeSkillBtn = createRemoveButton(skillInputDiv);
+                const removeSkillBtn = createRemoveButton(skillInputDiv.id);
                 skillInputDiv.appendChild(removeSkillBtn);
                 skillsContainer.appendChild(skillInputDiv);
             };
 
             skillDiv.appendChild(skillsContainer);
             skillDiv.appendChild(addSkillBtn);
-            skillDiv.appendChild(createRemoveButton(skillDiv));
+            skillDiv.appendChild(createRemoveButton(skillDiv.id));
             container.appendChild(skillDiv);
         }
 
