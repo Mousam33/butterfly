@@ -18,8 +18,8 @@
     <xsl:template match="/">
         <fo:root>
             <fo:layout-master-set>
-                <fo:simple-page-master master-name="resume-page" page-width="210mm" page-height="297mm">
-                    <fo:region-body margin="1in"/>
+                <fo:simple-page-master master-name="resume-page" page-width="8.5in" page-height="11in">
+                    <fo:region-body margin="0.5in"/>
                 </fo:simple-page-master>
             </fo:layout-master-set>
             

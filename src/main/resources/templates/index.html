@@ -406,7 +406,7 @@
             workDiv.className = 'array-item';
             workDiv.id = generateUUID();
 
-            const index = container.children.length - 1;
+            const index = container.children.length; // Corrected index calculation
             const fields = [
                 { label: 'Company', name: `workExperiences.jobs[${index}].company#${generateUUID()}` },
                 { label: 'Position', name: `workExperiences.jobs[${index}].position#${generateUUID()}` },
@@ -442,20 +442,15 @@
             addRespBtn.className = 'btn';
             addRespBtn.textContent = '+ Add Responsibility';
 
-            const onClickFn = `(function() {
-                            const respDiv = document.createElement('div');
-                            respDiv.id = generateUUID();
-                            const uuid = generateUUID();
-                            respDiv.className = 'form-group';
-                            const respInput = document.createElement('input');
-                            respInput.type = 'text';
-                            respInput.name = 'workExperiences.jobs[${index}].responsibilities[]#'+uuid;
-                            respDiv.appendChild(respInput);
-                            respDiv.appendChild(createRemoveButton(respDiv.id));
-                            document.getElementById('${respContainerID}').appendChild(respDiv);
-                        })()`;
-
-            addRespBtn.setAttribute('onclick', onClickFn);
+            addRespBtn.onclick = () => {
+                const respDiv = document.createElement('div');
+                respDiv.id = generateUUID();
+                respDiv.className = 'form-group';
+                const respInput = createInput('text', `workExperiences.jobs[${index}].responsibilities[]#${generateUUID()}`);
+                respDiv.appendChild(respInput);
+                respDiv.appendChild(createRemoveButton(respDiv.id));
+                respArrayContainer.appendChild(respDiv);
+            };
 
             respContainer.appendChild(respArrayContainer);
             respContainer.appendChild(addRespBtn);
