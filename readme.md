@@ -22,7 +22,7 @@ A web-based full stack application for creating professional resumes with custom
 
 1. Clone the repository:
 ```bash
-git clone [repository-url]
+git clone https://github.com/Mousam33/butterfly.git
 cd resume-builder
 ```
 
